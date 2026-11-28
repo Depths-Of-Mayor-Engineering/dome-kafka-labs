@@ -25,7 +25,11 @@ The node IDs tell you the role: 0 to 2 are controllers, 100 to 102 are brokers.
 
 ## Run the lab
 
-From this folder.
+Go to the lab folder from the repo root. All commands below run from this folder:
+
+```bash
+cd posts/01-kafka-controller-quorum
+```
 
 ### 1. See the starting quorum
 
@@ -38,9 +42,10 @@ Write down the `LeaderId` and the `LeaderEpoch`.
 
 ### 2. Stop a follower controller
 
-Open a second terminal and start the watch:
+Open a second terminal, go to the lab folder, and start the watch:
 
 ```bash
+cd <path-to>/dome-labs/posts/01-kafka-controller-quorum
 ./scripts/observe.sh --watch
 ```
 
@@ -53,7 +58,7 @@ In the first terminal:
 Then bring the controller back:
 
 ```bash
-./scripts/teardown.sh
+./scripts/heal.sh
 ```
 
 ### 3. Stop the active controller
@@ -67,7 +72,7 @@ Keep the watch open. In the first terminal:
 Then bring the controller back:
 
 ```bash
-./scripts/teardown.sh
+./scripts/heal.sh
 ```
 
 ## What to look for
@@ -92,17 +97,15 @@ Then bring the controller back:
 The Strimzi operator recreates a deleted pod in a few seconds.
 That is correct in production, but it hides the failure in a lab.
 `break.sh` scales the operator to zero before it deletes a controller, so the controller stays down.
-`teardown.sh` always starts the operator again, and the operator recreates the controller.
+`heal.sh` always starts the operator again, and the operator recreates the controller.
 
-If you stop the lab halfway, run `./scripts/teardown.sh`. Without the operator, the cluster does not repair itself.
+If you stop the lab halfway, run `./scripts/heal.sh`. Without the operator, the cluster does not repair itself.
 
 ## Clean up
 
-```bash
-./scripts/teardown.sh
-```
+This lab creates no resources. If a controller is still down, run `./scripts/heal.sh` first.
 
-To delete the whole cluster, run `make down` from the repo root.
+To delete the whole cluster, run `make down` from the repo root
 
 ## Findings
 

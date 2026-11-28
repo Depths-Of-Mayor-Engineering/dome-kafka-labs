@@ -57,16 +57,21 @@ stop_operator() {
 }
 
 start_operator() {
+  echo "Starting the Strimzi operator. This takes 30 to 60 seconds."
   kubectl scale deploy "$OPERATOR" -n "$NAMESPACE" --replicas=1
   kubectl rollout status deploy "$OPERATOR" -n "$NAMESPACE" --timeout=120s
 }
 
 wait_for_controllers() {
-  local ready
+  local started=$SECONDS pods ready summary
+  echo "Waiting for 3 controllers to be ready. This usually takes 1 to 3 minutes."
   for _ in $(seq 1 60); do
-    ready=$(kubectl get pods -n "$NAMESPACE" \
+    pods=$(kubectl get pods -n "$NAMESPACE" \
       -l "strimzi.io/cluster=$CLUSTER,strimzi.io/controller-role=true" \
-      -o jsonpath='{range .items[*]}{.status.containerStatuses[0].ready}{"\n"}{end}' | grep -c true || true)
+      -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.status.phase}{" "}{.status.containerStatuses[0].ready}{"\n"}{end}')
+    ready=$(awk '$3 == "true"' <<<"$pods" | wc -l | tr -d ' ')
+    summary=$(awk '{ sub(/^.*-/, "", $1); state = ($3 == "true") ? "ready" : $2; printf "%s=%s  ", $1, state }' <<<"$pods")
+    printf '  [%3ss] %s of 3 ready   %s\n' "$((SECONDS - started))" "$ready" "$summary"
     if [[ "$ready" -eq 3 ]]; then
       return 0
     fi

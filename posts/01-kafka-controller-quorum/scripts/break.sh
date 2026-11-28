@@ -17,7 +17,7 @@ case "${1:-}" in
 esac
 
 if [[ -z "$target" ]]; then
-  echo "No running controller found for '$1'. Run ./scripts/teardown.sh, then try again."
+   echo "No running controller found for '$1'. Run ./scripts/heal.sh, then try again."
   exit 1
 fi
 
@@ -32,4 +32,4 @@ echo "Stopping $target ($1) at $(date '+%H:%M:%S')..."
 kubectl delete pod "$target" -n "$NAMESPACE" --wait=false
 echo
 echo "Now run ./scripts/observe.sh --watch"
-echo "When you are done, run ./scripts/teardown.sh to bring the controller back."
+echo "When you are done, run ./scripts/heal.sh to bring the controller back."

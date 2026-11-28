@@ -15,7 +15,11 @@ Every lab lets you run the same setup and break it yourself: same logs, same met
    make up
    ```
 
-3. Open the lab for the post you are reading in [`posts/`](posts/) and follow its README.
+3. Go to the lab folder for the post you are reading, and follow its README:
+
+   ```bash
+   cd posts/01-kafka-controller-quorum
+   ```
 4. When you are done:
 
    ```bash
