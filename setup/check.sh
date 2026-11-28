@@ -13,6 +13,7 @@ require() {
 }
 
 echo "Tools:"
+require make     "make --version"
 require docker  "docker --version"
 require minikube "minikube version --short"
 require kubectl "kubectl version --client"

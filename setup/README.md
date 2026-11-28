@@ -6,6 +6,7 @@ Do this once. Every lab in this repo assumes it is done.
 
 | Tool | Why | Guide |
 |------|-----|-------|
+| make | runs `make check`, `make up` and `make down` | [make.md](make.md) |
 | Docker | runs the minikube node | [docker.md](docker.md) |
 | minikube | the local Kubernetes cluster | [minikube.md](minikube.md) |
 | kubectl | talks to the cluster | [kubectl.md](kubectl.md) |
@@ -28,3 +29,9 @@ make check
 ```
 
 It tells you what is missing before you start a lab.
+
+If `make` is not installed yet, run the check directly:
+
+```bash
+./setup/check.sh
+```
