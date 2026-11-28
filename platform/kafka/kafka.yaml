@@ -1,0 +1,76 @@
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: controllers
+  labels:
+    strimzi.io/cluster: dome
+  annotations:
+    # Controllers get node IDs 0-2 and brokers 100-102, so the two roles are easy to tell apart in the output.
+    strimzi.io/next-node-ids: "[0-2]"
+spec:
+  replicas: 3
+  roles:
+    - controller
+  resources:
+    requests:
+      memory: 512Mi
+    limits:
+      memory: 1Gi
+  jvmOptions:
+    "-Xms": 256m
+    "-Xmx": 512m
+  storage:
+    type: persistent-claim
+    size: 1Gi
+    deleteClaim: true
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: brokers
+  labels:
+    strimzi.io/cluster: dome
+  annotations:
+    strimzi.io/next-node-ids: "[100-102]"
+spec:
+  replicas: 3
+  roles:
+    - broker
+  resources:
+    requests:
+      memory: 1Gi
+    limits:
+      memory: 2Gi
+  jvmOptions:
+    "-Xms": 512m
+    "-Xmx": 1g
+  storage:
+    type: jbod
+    volumes:
+      - id: 0
+        type: persistent-claim
+        size: 5Gi
+        deleteClaim: true
+        kraftMetadata: shared
+---
+apiVersion: kafka.strimzi.io/v1
+kind: Kafka
+metadata:
+  name: dome
+spec:
+  kafka:
+    version: 4.3.2
+    metadataVersion: 4.3-IV0
+    listeners:
+      - name: plain
+        port: 9092
+        type: internal
+        tls: false
+    config:
+      offsets.topic.replication.factor: 3
+      transaction.state.log.replication.factor: 3
+      transaction.state.log.min.isr: 2
+      default.replication.factor: 3
+      min.insync.replicas: 2
+  entityOperator:
+    topicOperator: {}
