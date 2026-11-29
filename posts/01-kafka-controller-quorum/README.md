@@ -101,12 +101,8 @@ That is correct in production, but it hides the failure in a lab.
 
 If you stop the lab halfway, run `./scripts/heal.sh`. Without the operator, the cluster does not repair itself.
 
-## Clean up
+### 4. Clean up
 
 This lab creates no resources. If a controller is still down, run `./scripts/heal.sh` first.
 
 To delete the whole cluster, run `make down` from the repo root
-
-## Findings
-
-Logs and screenshots from the run that the post is based on are in [findings/](findings/).
