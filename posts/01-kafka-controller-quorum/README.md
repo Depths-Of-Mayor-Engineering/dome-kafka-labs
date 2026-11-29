@@ -34,7 +34,6 @@ cd posts/01-kafka-controller-quorum
 ### 1. See the starting quorum
 
 ```bash
-./scripts/setup.sh
 ./scripts/observe.sh
 ```
 
