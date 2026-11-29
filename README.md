@@ -15,16 +15,8 @@ Every lab lets you run the same setup and break it yourself: same logs, same met
    make up
    ```
 
-3. Go to the lab folder for the post you are reading, and follow its README:
+3. Go to the `posts` folder, click on the lab you are interested in based on the `substack post` (e.g 01-kafka-controller-quorum) and follow its README:
 
-   ```bash
-   cd posts/01-kafka-controller-quorum
-   ```
-4. When you are done:
-
-   ```bash
-   make down
-   ```
 
 ## Labs
 
