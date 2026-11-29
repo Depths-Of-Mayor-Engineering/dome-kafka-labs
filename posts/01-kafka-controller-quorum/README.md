@@ -34,7 +34,7 @@ cd posts/01-kafka-controller-quorum
 ### 1. See the starting quorum
 
 ```bash
-./scripts/observe.sh
+./scripts/observe_quorum_status.sh
 ```
 
 Write down the `LeaderId` and the `LeaderEpoch`.
@@ -44,20 +44,19 @@ Write down the `LeaderId` and the `LeaderEpoch`.
 Open a second terminal, go to the lab folder, and start the watch:
 
 ```bash
-cd <path-to>/dome-labs/posts/01-kafka-controller-quorum
-./scripts/observe.sh --watch
+./scripts/observe_quorum_status.sh --watch
 ```
 
 In the first terminal:
 
 ```bash
-./scripts/break.sh follower
+./scripts/break_controller.sh follower
 ```
 
 Then bring the controller back:
 
 ```bash
-./scripts/heal.sh
+./scripts/heal_controller.sh
 ```
 
 ### 3. Stop the active controller
@@ -65,13 +64,13 @@ Then bring the controller back:
 Keep the watch open. In the first terminal:
 
 ```bash
-./scripts/break.sh leader
+./scripts/break_controller.sh leader
 ```
 
 Then bring the controller back:
 
 ```bash
-./scripts/heal.sh
+./scripts/heal_controller.sh
 ```
 
 ## What to look for
@@ -95,14 +94,14 @@ Then bring the controller back:
 
 The Strimzi operator recreates a deleted pod in a few seconds.
 That is correct in production, but it hides the failure in a lab.
-`break.sh` scales the operator to zero before it deletes a controller, so the controller stays down.
-`heal.sh` always starts the operator again, and the operator recreates the controller.
+`break_controller.sh` scales the operator to zero before it deletes a controller, so the controller stays down.
+`heal_controller.sh` always starts the operator again, and the operator recreates the controller.
 
-If you stop the lab halfway, run `./scripts/heal.sh`. Without the operator, the cluster does not repair itself.
+If you stop the lab halfway, run `./scripts/heal_controller.sh`. Without the operator, the cluster does not repair itself.
 
 ### 4. Clean up
 
-This lab creates no resources. If a controller is still down, run `./scripts/heal.sh` first.
+This lab creates no resources. If a controller is still down, run `./scripts/heal_controller.sh` first.
 
 To delete the whole cluster, run `make down` from the repo root
 
