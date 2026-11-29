@@ -106,3 +106,11 @@ If you stop the lab halfway, run `./scripts/heal.sh`. Without the operator, the 
 This lab creates no resources. If a controller is still down, run `./scripts/heal.sh` first.
 
 To delete the whole cluster, run `make down` from the repo root
+
+```bash
+cd ../..
+```
+
+```bash
+make down
+```
