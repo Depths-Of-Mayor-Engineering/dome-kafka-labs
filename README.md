@@ -7,8 +7,8 @@ Every lab lets you run the same setup and break it yourself: same logs, same met
 
 ## How to use this repo
 
-1. Do the one-time setup in [`setup/`](setup/README.md).
-2. Start the shared platform:
+1. Prerequisite: Do the one-time setup in [`setup/`](setup/README.md) if you have haven't.
+2. Start the platform:
 
    ```bash
    make check
