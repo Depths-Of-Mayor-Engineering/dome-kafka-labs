@@ -4,7 +4,7 @@ Do this once. Every lab in this repo assumes it is done.
 
 ## What you need
 
-| Tool | Why | Guide |
+| Tool | Why | Installation Guide |
 |------|-----|-------|
 | make | runs `make check`, `make up` and `make down` | [make.md](make.md) |
 | Docker | runs the minikube node | [docker.md](docker.md) |
