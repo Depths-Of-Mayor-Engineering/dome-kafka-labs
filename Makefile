@@ -15,6 +15,7 @@ up: cluster-up strimzi kafka
 cluster-up:
 	@minikube status -p $(PROFILE) >/dev/null 2>&1 || \
 		minikube start -p $(PROFILE) --driver=docker --cpus=$(CPUS) --memory=$(MEMORY)
+	minikube addons enable metrics-server -p $(PROFILE)
 	kubectl config use-context $(PROFILE)
 
 strimzi:
