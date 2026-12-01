@@ -22,7 +22,7 @@ strimzi:
 	helm upgrade --install strimzi-cluster-operator $(STRIMZI_CHART) \
 		--version $(STRIMZI_VERSION) \
 		--namespace $(NAMESPACE) --create-namespace \
-		--wait
+		--wait --timeout 10m
 
 kafka:
 	kubectl apply -n $(NAMESPACE) -f platform/kafka/
