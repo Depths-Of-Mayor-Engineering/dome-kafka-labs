@@ -40,7 +40,7 @@ Every DOME post explains how a distributed data system works, and how it fails.
 Every lab lets you run the same setup and break it yourself: same logs, same metrics, same failure.
 
 ## Lab Setup Requirements
-Before working on any lab, you need to confirm the availabity of these tools and resources in your work environment.
+Before working on any lab, you need to confirm the availability of these tools and resources in your work environment.
 
 ### Machine
 
@@ -74,7 +74,7 @@ Before working on any lab, you need to confirm the availabity of these tools and
    It tells you what is missing before you start any lab.
    If all requirements are met, you should get an output like below:
 
-      ```
+   ```
       Tools:
       ✓ make      GNU Make 4.4.1
       ✓ docker    Docker version 29.7.2, build a7dcaa6
@@ -84,7 +84,7 @@ Before working on any lab, you need to confirm the availabity of these tools and
       Docker:
       ✓ daemon running, 10 GB memory
       All good. Run make up.
-      ```
+   ```
 
 4. **In another terminal tab, Start the platform:**
 
@@ -111,4 +111,4 @@ Before working on any lab, you need to confirm the availabity of these tools and
 ## What runs where
 
 Everything runs locally on a [minikube](https://minikube.sigs.k8s.io/) cluster on your laptop, unless a lab says otherwise.
-The few labs that need real AWS behaviour say so at its start, and tell you how to tear everything down.
+The few labs that need real AWS behaviour say so at the top, and tell you how to tear everything down.
