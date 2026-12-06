@@ -1,4 +1,4 @@
-PROFILE          := dome
+PROFILE          := dome-kafka
 NAMESPACE        := kafka
 CPUS             := 4
 MEMORY           := 8g

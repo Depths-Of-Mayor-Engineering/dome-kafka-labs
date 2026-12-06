@@ -1,4 +1,4 @@
-# Welcome to DOME Labs
+# Welcome to DOME Kafka Labs
 
 The hands-on labs for [DOME – Depths Of Mayor Engineering](https://depthsofmayorengineering.substack.com/).
 
@@ -10,9 +10,11 @@ Before working on any lab, you need to confirm the availability of these tools a
 
 ### Machine
 
-- At least 10 GB of memory available to Docker (minikube uses 8 GB, and the Kafka labs run three controllers and three brokers)
-- About 20 GB of free disk
 - macOS, Linux, or Windows with WSL2
+- At least __`10 GB`__ of memory available to Docker (minikube uses **`8 GB`**, and the Kafka labs run three controllers and three brokers)
+   - Machines with 8 GB of RAM total cannot run these labs. Use a cloud VM
+- About __`20 GB`__ of free disk
+
 
 ### Tools
 
@@ -27,30 +29,30 @@ Before working on any lab, you need to confirm the availability of these tools a
 > __Pinned versions for every tool are in [`setup/versions.md`](setup/versions.md).__
 
 ## Quick start
-1. **Clone the repo and cd into `dome-labs`**
+1. **Clone the repo and cd into `dome-kafka-labs`**
 
 2. **Install the [Tools listed above](#tools)**
 
-3. **Check your machine for availability of required resources** from the repo root:
+3. **Check your machine for availability of required resources** from the repo root.
+      
+      ```bash
+      make check
+      ```
 
-   ```bash
-   make check
-   ```
+      It tells you what is missing before you start any lab.
+      If all requirements are met, you should get an output like below:
 
-   It tells you what is missing before you start any lab.
-   If all requirements are met, you should get an output like below:
-
-   ```
-      Tools:
-      ✓ make      GNU Make 4.4.1
-      ✓ docker    Docker version 29.7.2, build a7dcaa6
-      ✓ minikube  v1.39.0
-      ✓ kubectl   Client Version: v1.37.3
-      ✓ helm      v3.22.1+gd6c1a0e
-      Docker:
-      ✓ daemon running, 10 GB memory
-      All good. Run make up.
-   ```
+      ```
+         Tools:
+         ✓ make      GNU Make 4.4.1
+         ✓ docker    Docker version 29.7.2, build a7dcaa6
+         ✓ minikube  v1.39.0
+         ✓ kubectl   Client Version: v1.37.3
+         ✓ helm      v3.22.1+gd6c1a0e
+         Docker:
+         ✓ daemon running, 10 GB memory
+         All good. Run make up.
+      ```
 
 4. **In another terminal tab, Start the platform:**
 
