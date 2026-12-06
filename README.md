@@ -64,9 +64,6 @@ Before working on any lab, you need to confirm the availability of these tools a
 
 6. At the end of every lab, run `make down` to stop the lab's running processes.
 
-
-<!-- > No `make` yet? Run the check directly: `./setup/check.sh` -->
-
 ## Labs
 > __Each lab lives in [posts/](posts) and is named after its Substack post.__
 
