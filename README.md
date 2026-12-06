@@ -32,7 +32,7 @@ The few labs that need real AWS behaviour say so at the top, and tell you how to
 Pinned versions for every tool are in [`setup/versions.md`](setup/versions.md). -->
 
 
-# Welcome to DOME Labs
+# Welcome to DOME Kafka Labs
 
 The hands-on labs for [DOME – Depths Of Mayor Engineering](https://depthsofmayorengineering.substack.com/).
 
