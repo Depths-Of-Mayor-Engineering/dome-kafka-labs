@@ -44,8 +44,8 @@ Before working on any lab, you need to confirm the availability of these tools a
 
 ### Machine
 
-- At least 10 GB of memory available to Docker (minikube uses 8 GB, and the Kafka labs run three controllers and three brokers)
-- About 20 GB of free disk
+- At least `10 GB` of memory available to Docker (minikube uses `8 GB`, and the Kafka labs run three controllers and three brokers)
+- About `20 GB` of free disk
 - macOS, Linux, or Windows with WSL2
 
 ### Tools
