@@ -12,7 +12,7 @@ Before working on any lab, you need to confirm the availability of these tools a
 
 - macOS, Linux, or Windows with WSL2
 - At least __`10 GB`__ of memory available to Docker (minikube uses **`8 GB`**, and the Kafka labs run three controllers and three brokers)
-   - Machines with 8 GB of RAM total cannot run these labs. Use a cloud VM
+   - Machines with __`8 GB`__ of RAM total cannot run these labs. Use a cloud VM
 - About __`20 GB`__ of free disk
 
 
