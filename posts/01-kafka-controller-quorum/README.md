@@ -206,7 +206,6 @@ __Wait until the watch shows it fetching again before moving on.__
 
 ___For a few seconds, the quorum stays inactive. Then a different `LeaderId` appears and `LeaderEpoch` is one higher.___
 
-
 - __Bring the controller back:__
 
 ```bash
