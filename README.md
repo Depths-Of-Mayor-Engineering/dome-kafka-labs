@@ -61,7 +61,7 @@ Before working on any lab, you need to confirm the availability of these tools a
 > __Pinned versions for every tool are in [`setup/versions.md`](setup/versions.md).__
 
 ## Quick start
-1. **Clone the repo and cd into `dome-labs`**
+1. **Clone the repo and cd into `dome-kafka-labs`**
 
 2. **Install the [Tools listed above](#tools)**
 
