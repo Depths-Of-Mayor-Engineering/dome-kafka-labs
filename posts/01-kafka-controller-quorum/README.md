@@ -11,8 +11,8 @@
 
 | To do | Expected behaviour|
 |--------|--------------|
-| Stop a follower | Nothing visible changes. Two of three controllers are still a majority. |
-| Stop the active controller | The quorum stops answering for a few seconds. Then the other two elect a new leader, and `LeaderEpoch` goes up by one. |
+| Stop a follower | Nothing visible changes, no election will be triggered, because the leader exist. |
+| Stop the leader controller | The quorum stops answering for a few seconds. Then the other two elect a new leader, and `LeaderEpoch` goes up by one. |
 
 
 ## Before you start
