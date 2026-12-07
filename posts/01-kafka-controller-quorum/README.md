@@ -34,7 +34,7 @@ To verify that all processes are up, run `kubectl get pods -n kafka` on your ter
 
 
 __Upon startup, the cluster has three controller pods (`dome-controllers-0`, `-1`, `-2`) and three broker pods (`dome-brokers-100`, `-101`, `-102`).
-The node IDs tell you the role: 0 to 2 are controllers, 100 to 102 are brokers.__
+The node IDs tell you the role: 0, 1,  2 are controllers, 100, 101, 102 are brokers.__
 
 ## Run the lab
 
