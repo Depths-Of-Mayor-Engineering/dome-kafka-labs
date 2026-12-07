@@ -17,7 +17,7 @@
 
 ## Before you start
 
-- __Complete the [setup](../../README.md#lab-setup-requirements) and start the platform from the repo root:__
+- __Complete the [setup](../../README.md#lab-setup-requirements) and run the 2 `make` commands from the repo root:__
 
 Run `make check` to check all required tools installation.
   ```bash
@@ -28,7 +28,7 @@ Run `make up` to bring up the whole cluster
   ```bash
   make up
   ```
-To verify that all processes are up, run `kubectl get pods -n kafka` on your terminal, you will see something like below and ensure all is in `running` and `ready 1/1` state.
+To verify that all processes are up, run `kubectl get pods -n kafka` on your terminal, you will see something like below, please ensure all is in `running` and `ready 1/1` state, this can take quite sometime depending on your network speed.
 
 <br>
 
@@ -53,7 +53,7 @@ The node IDs tell you the role: 0, 1,  2 are controllers while 100, 101, 102 are
 
 ## Run the lab
 
-__Ensure you are in the lab's folder as all commands run from the lab folder:__
+__Ensure you are in the lab's folder as all bash scripts commands run from the lab folder:__
 
 ```bash
 cd posts/01-kafka-controller-quorum
@@ -61,7 +61,7 @@ cd posts/01-kafka-controller-quorum
 <br>
 
 ---
-## 1. See the starting quorum
+## 1. See the quorum status
 
 ```bash
 ./scripts/observe_quorum_status.sh
@@ -107,15 +107,15 @@ _A similar ouput as below is what you are expected to observe when run the comma
 
   ### What to note while observing `the quorom` and during `the watch`:
 
-  - **`LeaderId`** is the node ID of the active controller.
+  - **`LeaderId`** is the node ID of the active/leader controller.
 
   - **`LeaderEpoch`** goes up by one each time the controllers elect a new leader.
 
-  - **`CurrentVoters`** lists the three controllers. 
-  - **`CurrentObservers`** lists the three brokers.
+  - **`CurrentVoters`** lists the three controllers that are in the controller quorum, they are eligible to vote during leader election. 
+  - **`CurrentObservers`** lists the three brokers, they are not part of the quorum, but part of the cluster.
 
   - **`Status`** is `Leader`, `Follower` or `Observer`. Brokers are observers: they read the metadata log but do not vote.
-  - **`LastFetchTimestamp` and `Lag`:** for a node that is not running, the timestamp stops and the lag grows.
+  - **`LastFetchTimestamp` and `Lag`:** This pretty much shows when last a fetch was made from the leader, and lag shows whats left to fetch from the leader.
 
 
 <br>
@@ -136,7 +136,7 @@ In another terminal, go to the lab folder, and start the watch with the below co
 ```
 <br>
 
-In the watch terminal, `LeaderId` and `LeaderEpoch` stay the same. The stopped controller's `LastFetchTimestamp` freezes and its `Lag` grows. Yours should look similar to this below.
+In the watch terminal, `LeaderId` and `LeaderEpoch` stay the same. The stopped controller's `LastFetchTimestamp` freezes and its `Lag` grows. Yours should look similar to this below. It's fine if `WSL` users LeaderEpoch is way high.
 
 <br>
 
