@@ -1,8 +1,8 @@
 # 01 · Who runs a Kafka cluster? The KRaft controller quorum
 
 **Post:** [[link to the DOME post](https://depthsofmayorengineering.substack.com/p/whats-inside-a-kafka-cluster-meet?r=2cbpel&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true)]
+
 **Tested with:** Kafka 4.3.2, Strimzi 1.3.1, minikube v1.39.0 (see [setup/versions.md](../../setup/versions.md))
-**Time:** about 20 minutes, after `make up`
 
 ## What to note in this lab
 
@@ -150,7 +150,7 @@ In the watch terminal, `LeaderId` and `LeaderEpoch` stay the same. The stopped c
 ./scripts/heal_controller.sh
 ```
 
-_Wait until the watch shows it fetching again before moving on._
+_Wait until the watch shows it fetching again before moving on, this can take a bit of time depending on some factors outside of the scope of the lab_
 
 <br>
 
@@ -174,7 +174,7 @@ Yours should look something like below where the Leader changes and the old lead
 <br>
 <br>
 
-- __Bring the controller back:__
+- __Bring the controller back, this can take some time:__
 
 ```bash
 ./scripts/heal_controller.sh
@@ -187,7 +187,7 @@ This time, it rejoins as a follower while the new leader stays the leader.
 
 __This lab creates no resources.__
 
-- If a controller is still down, run `./scripts/heal_controller.sh` first. Without the operator, the cluster does not repair itself.
+- If a controller is still down, run `./scripts/heal_controller.sh` first. Without the strimzi operator, the cluster does not repair itself.
 - To delete the whole cluster, go back to the repo root and run `make down`:
 
 ```bash
