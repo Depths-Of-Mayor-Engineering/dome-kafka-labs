@@ -30,7 +30,18 @@ Run `make up` to bring up the whole cluster
   ```
 To verify that all processes are up, run `kubectl get pods -n kafka` on your terminal, you will see something like below and ensure all is in `running` and `ready 1/1` state.
 
-<img width="887" height="251" alt="Screenshot 2026-12-07 at 11 06 54" src="https://github.com/user-attachments/assets/f5d60f81-c30c-4a37-bf3d-a8925aa2ab1e" />
+```
+mayowaakinyele@Mac dome-kafka-labs % kubectl get pods -n kafka
+NAME                                        READY   STATUS    RESTARTS   AGE
+dome-brokers-100                            1/1     Running   0          4m34s
+dome-brokers-101                            1/1     Running   0          4m34s
+dome-brokers-102                            1/1     Running   0          4m34s
+dome-controllers-0                          1/1     Running   0          4m34s
+dome-controllers-1                          1/1     Running   0          4m34s
+dome-controllers-2                          1/1     Running   0          4m34s
+dome-entity-operator-7bd4bd4f8d-gc2hn       1/1     Running   0          3m42s
+strimzi-cluster-operator-854bb5fcbf-lnrwz   1/1     Running   0          5m29s
+```
 
 
 __Upon startup, the cluster has three controller pods (`dome-controllers-0`, `-1`, `-2`) and three broker pods (`dome-brokers-100`, `-101`, `-102`).
@@ -50,6 +61,41 @@ cd posts/01-kafka-controller-quorum
 ./scripts/observe_quorum_status.sh
 ```
 
+The expected output below
+
+```
+== Quorum status
+ClusterId:              _f8J2Vn7Q1S3VPh092izbQ
+LeaderId:               0
+LeaderEpoch:            1
+HighWatermark:          1971
+MaxFollowerLag:         0
+MaxFollowerLagTimeMs:   0
+CurrentVoters:          [{"id": 0, "endpoints": ["CONTROLPLANE-9090://dome-controllers-0.dome-kafka-brokers.kafka.svc:9090"]}, {"id": 1, "endpoints": ["CONTROLPLANE-9090://dome-controllers-1.dome-kafka-brokers.kafka.svc:9090"]}, {"id": 2, "endpoints": ["CONTROLPLANE-9090://dome-controllers-2.dome-kafka-brokers.kafka.svc:9090"]}]
+CurrentObservers:       [{"id": 102, "directoryId": "gtIOnwbQ9n4YbXXjip_ihA"}, {"id": 101, "directoryId": "6Y3pbj9phY1XvKpY1LZ3tw"}, {"id": 100, "directoryId": "Np2smAu7cl_2f1P1mHlgbA"}]
+
+== Replication of the metadata log
+NodeId	DirectoryId           	LogEndOffset	Lag	LastFetchTimestamp	LastCaughtUpTimestamp	Status
+0     	AAAAAAAAAAAAAAAAAAAAAA	1975        	0  	1796638688014     	1796638688014        	Leader
+1     	AAAAAAAAAAAAAAAAAAAAAA	1975        	0  	1796638687959     	1796638687959        	Follower
+2     	AAAAAAAAAAAAAAAAAAAAAA	1975        	0  	1796638687958     	1796638687958        	Follower
+102   	gtIOnwbQ9n4YbXXjip_ihA	1975        	0  	1796638687958     	1796638687958        	Observer
+101   	6Y3pbj9phY1XvKpY1LZ3tw	1975        	0  	1796638687958     	1796638687958        	Observer
+100   	Np2smAu7cl_2f1P1mHlgbA	1975        	0  	1796638687958     	1796638687958        	Observer
+
+== Controllers
+NAME                 READY   STATUS    RESTARTS   AGE
+dome-controllers-0   1/1     Running   0          16m
+dome-controllers-1   1/1     Running   0          16m
+dome-controllers-2   1/1     Running   0          16m
+
+== Brokers
+NAME               READY   STATUS    RESTARTS   AGE
+dome-brokers-100   1/1     Running   0          16m
+dome-brokers-101   1/1     Running   0          16m
+dome-brokers-102   1/1     Running   0          16m
+```
+
 ### What to note while observing `the quorom` and during `the watch`:
 
 - **`LeaderId`** is the node ID of the active controller.
@@ -66,21 +112,24 @@ cd posts/01-kafka-controller-quorum
 ---
 ## 2. Stop a follower controller
 
-In another terminal, go to the lab folder, and start the watch. The watch allows you to monitor the behaviour of the controllers' pods as they are being removed and recreated.
+In another terminal, go to the lab folder, and start the watch with the below command. The watch brings up the quorum status every few seconds, so that you are able to see the status if anything changes.
 
 ```bash
 ./scripts/observe_quorum_status.sh --watch
 ```
 
-- __In the first terminal, stop a follower:__
+- __In the first terminal, stop a follower with the below command:__
 
 ```bash
 ./scripts/break_controller.sh follower
 ```
 
-In the watch terminal, `LeaderId` and `LeaderEpoch` stay the same. The stopped controller's `LastFetchTimestamp` freezes and its `Lag` grows.
+In the watch terminal, `LeaderId` and `LeaderEpoch` stay the same. The stopped controller's `LastFetchTimestamp` freezes and its `Lag` grows. Yours should look similar to this below.
 
-- __Bring the controller back:__
+<img width="1918" height="786" alt="Screenshot 2026-12-07 at 11 38 05" src="https://github.com/user-attachments/assets/88010c2b-dae3-4879-b6d0-84f218e9e41e" />
+
+
+- __Bring the controller back with the below command:__
 
 ```bash
 ./scripts/heal_controller.sh
@@ -98,6 +147,10 @@ __Wait until the watch shows it fetching again before moving on.__
 ```
 
 ___For a few seconds, the quorum stays inactive. Then a different `LeaderId` appears and `LeaderEpoch` is one higher.___
+Yours should look something like below where the Leader now changes and the old leader starts to accumulate lag.
+
+<img width="1925" height="776" alt="Screenshot 2026-12-07 at 11 49 23" src="https://github.com/user-attachments/assets/76614dc9-cfa3-438c-b599-562804e8340f" />
+
 
 - __Bring the controller back:__
 
