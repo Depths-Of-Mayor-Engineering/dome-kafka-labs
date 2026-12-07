@@ -38,7 +38,7 @@ cd posts/01-kafka-controller-quorum
 ## 1. See the starting quorum
 
 ```bash
-    ./scripts/observe_quorum_status.sh
+./scripts/observe_quorum_status.sh
 ```
 
 ### What to note while observing `the quorom` and during `the watch`:
