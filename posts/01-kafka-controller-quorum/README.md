@@ -1,6 +1,6 @@
 # 01 · Who runs a Kafka cluster? The KRaft controller quorum
 
-**Post:** [link to the DOME post]
+**Post:** [[link to the DOME post](https://depthsofmayorengineering.substack.com/p/whats-inside-a-kafka-cluster-meet?r=2cbpel&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true)]
 **Tested with:** Kafka 4.3.2, Strimzi 1.3.1, minikube v1.39.0 (see [setup/versions.md](../../setup/versions.md))
 **Time:** about 20 minutes, after `make up`
 
