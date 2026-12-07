@@ -28,8 +28,12 @@ Run `make up` to bring up the whole cluster
   ```bash
   make up
   ```
+To verify that all processes are up, run `kubectl get pods -n kafka` on your terminal, you will see something like below and ensure all is in `running` and `ready 1/1` state.
 
-- __Upon startup, the cluster has three controller pods (`dome-controllers-0`, `-1`, `-2`) and three broker pods (`dome-brokers-100`, `-101`, `-102`).
+<img width="887" height="251" alt="Screenshot 2026-12-07 at 11 06 54" src="https://github.com/user-attachments/assets/f5d60f81-c30c-4a37-bf3d-a8925aa2ab1e" />
+
+
+__Upon startup, the cluster has three controller pods (`dome-controllers-0`, `-1`, `-2`) and three broker pods (`dome-brokers-100`, `-101`, `-102`).
 The node IDs tell you the role: 0 to 2 are controllers, 100 to 102 are brokers.__
 
 ## Run the lab
