@@ -19,10 +19,15 @@
 
 - __Complete the [setup](../../README.md#lab-setup-requirements) and start the platform from the repo root:__
 
-    ```bash
-    make check
-    make up
-    ```
+Run `make check` to check all required tools installation.
+  ```bash
+  make check
+  ```
+
+Run `make up` to bring up the whole cluster
+  ```bash
+  make up
+  ```
 
 - __Upon startup, the cluster has three controller pods (`dome-controllers-0`, `-1`, `-2`) and three broker pods (`dome-brokers-100`, `-101`, `-102`).
 The node IDs tell you the role: 0 to 2 are controllers, 100 to 102 are brokers.__
