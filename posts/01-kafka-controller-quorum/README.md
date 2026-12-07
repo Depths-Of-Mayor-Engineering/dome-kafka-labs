@@ -61,40 +61,40 @@ cd posts/01-kafka-controller-quorum
 ./scripts/observe_quorum_status.sh
 ```
 
-The expected output below
+_A similar ouput as below is what you are expected to observe when run the command above._
 
-```
-== Quorum status
-ClusterId:              _f8J2Vn7Q1S3VPh092izbQ
-LeaderId:               0
-LeaderEpoch:            1
-HighWatermark:          1971
-MaxFollowerLag:         0
-MaxFollowerLagTimeMs:   0
-CurrentVoters:          [{"id": 0, "endpoints": ["CONTROLPLANE-9090://dome-controllers-0.dome-kafka-brokers.kafka.svc:9090"]}, {"id": 1, "endpoints": ["CONTROLPLANE-9090://dome-controllers-1.dome-kafka-brokers.kafka.svc:9090"]}, {"id": 2, "endpoints": ["CONTROLPLANE-9090://dome-controllers-2.dome-kafka-brokers.kafka.svc:9090"]}]
-CurrentObservers:       [{"id": 102, "directoryId": "gtIOnwbQ9n4YbXXjip_ihA"}, {"id": 101, "directoryId": "6Y3pbj9phY1XvKpY1LZ3tw"}, {"id": 100, "directoryId": "Np2smAu7cl_2f1P1mHlgbA"}]
+      ```
+      == Quorum status
+      ClusterId:              _f8J2Vn7Q1S3VPh092izbQ
+      LeaderId:               0
+      LeaderEpoch:            1
+      HighWatermark:          1971
+      MaxFollowerLag:         0
+      MaxFollowerLagTimeMs:   0
+      CurrentVoters:          [{"id": 0, "endpoints": ["CONTROLPLANE-9090://dome-controllers-0.dome-kafka-brokers.kafka.svc:9090"]}, {"id": 1, "endpoints": ["CONTROLPLANE-9090://dome-controllers-1.dome-kafka-brokers.kafka.svc:9090"]}, {"id": 2, "endpoints": ["CONTROLPLANE-9090://dome-controllers-2.dome-kafka-brokers.kafka.svc:9090"]}]
+      CurrentObservers:       [{"id": 102, "directoryId": "gtIOnwbQ9n4YbXXjip_ihA"}, {"id": 101, "directoryId": "6Y3pbj9phY1XvKpY1LZ3tw"}, {"id": 100, "directoryId": "Np2smAu7cl_2f1P1mHlgbA"}]
 
-== Replication of the metadata log
-NodeId	DirectoryId           	LogEndOffset	Lag	LastFetchTimestamp	LastCaughtUpTimestamp	Status
-0     	AAAAAAAAAAAAAAAAAAAAAA	1975        	0  	1796638688014     	1796638688014        	Leader
-1     	AAAAAAAAAAAAAAAAAAAAAA	1975        	0  	1796638687959     	1796638687959        	Follower
-2     	AAAAAAAAAAAAAAAAAAAAAA	1975        	0  	1796638687958     	1796638687958        	Follower
-102   	gtIOnwbQ9n4YbXXjip_ihA	1975        	0  	1796638687958     	1796638687958        	Observer
-101   	6Y3pbj9phY1XvKpY1LZ3tw	1975        	0  	1796638687958     	1796638687958        	Observer
-100   	Np2smAu7cl_2f1P1mHlgbA	1975        	0  	1796638687958     	1796638687958        	Observer
+      == Replication of the metadata log
+      NodeId	DirectoryId           	LogEndOffset	Lag	LastFetchTimestamp	LastCaughtUpTimestamp	Status
+      0     	AAAAAAAAAAAAAAAAAAAAAA	1975        	0  	1796638688014     	1796638688014        	Leader
+      1     	AAAAAAAAAAAAAAAAAAAAAA	1975        	0  	1796638687959     	1796638687959        	Follower
+      2     	AAAAAAAAAAAAAAAAAAAAAA	1975        	0  	1796638687958     	1796638687958        	Follower
+      102   	gtIOnwbQ9n4YbXXjip_ihA	1975        	0  	1796638687958     	1796638687958        	Observer
+      101   	6Y3pbj9phY1XvKpY1LZ3tw	1975        	0  	1796638687958     	1796638687958        	Observer
+      100   	Np2smAu7cl_2f1P1mHlgbA	1975        	0  	1796638687958     	1796638687958        	Observer
 
-== Controllers
-NAME                 READY   STATUS    RESTARTS   AGE
-dome-controllers-0   1/1     Running   0          16m
-dome-controllers-1   1/1     Running   0          16m
-dome-controllers-2   1/1     Running   0          16m
+      == Controllers
+      NAME                 READY   STATUS    RESTARTS   AGE
+      dome-controllers-0   1/1     Running   0          16m
+      dome-controllers-1   1/1     Running   0          16m
+      dome-controllers-2   1/1     Running   0          16m
 
-== Brokers
-NAME               READY   STATUS    RESTARTS   AGE
-dome-brokers-100   1/1     Running   0          16m
-dome-brokers-101   1/1     Running   0          16m
-dome-brokers-102   1/1     Running   0          16m
-```
+      == Brokers
+      NAME               READY   STATUS    RESTARTS   AGE
+      dome-brokers-100   1/1     Running   0          16m
+      dome-brokers-101   1/1     Running   0          16m
+      dome-brokers-102   1/1     Running   0          16m
+      ```
 
 ### What to note while observing `the quorom` and during `the watch`:
 
@@ -108,6 +108,8 @@ dome-brokers-102   1/1     Running   0          16m
 - **`Status`** is `Leader`, `Follower` or `Observer`. Brokers are observers: they read the metadata log but do not vote.
 - **`LastFetchTimestamp` and `Lag`:** for a node that is not running, the timestamp stops and the lag grows.
 
+
+<br>
 
 ---
 ## 2. Stop a follower controller
@@ -123,11 +125,15 @@ In another terminal, go to the lab folder, and start the watch with the below co
 ```bash
 ./scripts/break_controller.sh follower
 ```
+<br>
 
 In the watch terminal, `LeaderId` and `LeaderEpoch` stay the same. The stopped controller's `LastFetchTimestamp` freezes and its `Lag` grows. Yours should look similar to this below.
 
-<img width="1918" height="786" alt="Screenshot 2026-12-07 at 11 38 05" src="https://github.com/user-attachments/assets/88010c2b-dae3-4879-b6d0-84f218e9e41e" />
+<br>
 
+> ![image reference to stopping follower controller](screenshots/shot1.png)
+
+<br>
 
 - __Bring the controller back with the below command:__
 
@@ -135,7 +141,9 @@ In the watch terminal, `LeaderId` and `LeaderEpoch` stay the same. The stopped c
 ./scripts/heal_controller.sh
 ```
 
-__Wait until the watch shows it fetching again before moving on.__
+_Wait until the watch shows it fetching again before moving on._
+
+<br>
 
 ---
 ## 3. Stop the leader controller
@@ -146,11 +154,14 @@ __Wait until the watch shows it fetching again before moving on.__
 ./scripts/break_controller.sh leader
 ```
 
-___For a few seconds, the quorum stays inactive. Then a different `LeaderId` appears and `LeaderEpoch` is one higher.___
-Yours should look something like below where the Leader now changes and the old leader starts to accumulate lag.
+_For a few seconds, the quorum stays inactive. Then a different `LeaderId` appears and `LeaderEpoch` is one higher.
+Yours should look something like below where the Leader changes and the old leader starts to accumulate lag._
 
-<img width="1925" height="776" alt="Screenshot 2026-12-07 at 11 49 23" src="https://github.com/user-attachments/assets/76614dc9-cfa3-438c-b599-562804e8340f" />
+<br>
+  
+> ![image reference to breaking leader controller](screenshots/shot2.png)
 
+<br>
 
 - __Bring the controller back:__
 
