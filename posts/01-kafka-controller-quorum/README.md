@@ -30,6 +30,8 @@ Run `make up` to bring up the whole cluster
   ```
 To verify that all processes are up, run `kubectl get pods -n kafka` on your terminal, you will see something like below and ensure all is in `running` and `ready 1/1` state.
 
+<br>
+
 ```
 mayowaakinyele@Mac dome-kafka-labs % kubectl get pods -n kafka
 NAME                                        READY   STATUS    RESTARTS   AGE
@@ -42,10 +44,12 @@ dome-controllers-2                          1/1     Running   0          4m34s
 dome-entity-operator-7bd4bd4f8d-gc2hn       1/1     Running   0          3m42s
 strimzi-cluster-operator-854bb5fcbf-lnrwz   1/1     Running   0          5m29s
 ```
+<br>
 
+_Upon startup, the cluster has three controller pods (`dome-controllers-0`, `-1`, `-2`) and three broker pods (`dome-brokers-100`, `-101`, `-102`).
+The node IDs tell you the role: 0, 1,  2 are controllers while 100, 101, 102 are brokers._
 
-__Upon startup, the cluster has three controller pods (`dome-controllers-0`, `-1`, `-2`) and three broker pods (`dome-brokers-100`, `-101`, `-102`).
-The node IDs tell you the role: 0, 1,  2 are controllers, 100, 101, 102 are brokers.__
+<br>
 
 ## Run the lab
 
@@ -54,6 +58,8 @@ __Ensure you are in the lab's folder as all commands run from the lab folder:__
 ```bash
 cd posts/01-kafka-controller-quorum
 ```
+<br>
+
 ---
 ## 1. See the starting quorum
 
@@ -62,6 +68,8 @@ cd posts/01-kafka-controller-quorum
 ```
 
 _A similar ouput as below is what you are expected to observe when run the command above._
+
+<br>
 
       ```
       == Quorum status
@@ -95,18 +103,19 @@ _A similar ouput as below is what you are expected to observe when run the comma
       dome-brokers-101   1/1     Running   0          16m
       dome-brokers-102   1/1     Running   0          16m
       ```
+<br>
 
-### What to note while observing `the quorom` and during `the watch`:
+  ### What to note while observing `the quorom` and during `the watch`:
 
-- **`LeaderId`** is the node ID of the active controller.
+  - **`LeaderId`** is the node ID of the active controller.
 
-- **`LeaderEpoch`** goes up by one each time the controllers elect a new leader.
+  - **`LeaderEpoch`** goes up by one each time the controllers elect a new leader.
 
-- **`CurrentVoters`** lists the three controllers. 
-- **`CurrentObservers`** lists the three brokers.
+  - **`CurrentVoters`** lists the three controllers. 
+  - **`CurrentObservers`** lists the three brokers.
 
-- **`Status`** is `Leader`, `Follower` or `Observer`. Brokers are observers: they read the metadata log but do not vote.
-- **`LastFetchTimestamp` and `Lag`:** for a node that is not running, the timestamp stops and the lag grows.
+  - **`Status`** is `Leader`, `Follower` or `Observer`. Brokers are observers: they read the metadata log but do not vote.
+  - **`LastFetchTimestamp` and `Lag`:** for a node that is not running, the timestamp stops and the lag grows.
 
 
 <br>
@@ -158,9 +167,11 @@ _For a few seconds, the quorum stays inactive. Then a different `LeaderId` appea
 Yours should look something like below where the Leader changes and the old leader starts to accumulate lag._
 
 <br>
+<br>
   
 > ![image reference to breaking leader controller](screenshots/shot2.png)
 
+<br>
 <br>
 
 - __Bring the controller back:__
