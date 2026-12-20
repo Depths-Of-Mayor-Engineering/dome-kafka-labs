@@ -132,15 +132,32 @@ Refer to [setup](../../../dome-labs/README.md) for dome-kafka cluster setup guid
 
 ## Broker Registration with the controller leader
 
-- 
+- In the same inspection terminal, run:
 
-
-
-
-
-## Delete topic
-- 
     ```bash
-    bin/kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic dome-subscribers
-
+    /opt/kafka/bin/kafka-dump-log.sh --cluster-metadata-decoder --files /var/lib/kafka/data-0/kafka-log101/__cluster_metadata-0/00000000000000000000.log | grep "REGISTER_BROKER_RECORD"
     ```
+
+    ![alt text](screenshots/img7.png)
+
+    <br>
+
+    - _Notice how the highlights show the order of brokers' registration immediately after starting.
+    After the registration of all brokers, susbsequent registrations are based on whether their respective servers restarted or not._
+    - _Notice how the __`host_endpoint`__ was persisted even after `broker_100` restarted.
+
+
+## Observe brokers' behaviours for more than 1 partition
+- In any pod terminal, create another topic:
+
+    ```bash
+    /opt/kafka/bin/kafka-topics.sh --create \
+    --topic dome-subscribers-three-partitions \
+    --partitions 3 \
+    --replication-factor 3 \
+    --bootstrap-server localhost:9092
+    ```
+    <br>
+
+    ![alt text](screenshots/img8.png)
+
