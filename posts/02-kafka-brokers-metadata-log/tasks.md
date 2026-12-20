@@ -1,0 +1,146 @@
+#
+
+## Quickstart:
+Refer to [setup](../../../dome-labs/README.md) for dome-kafka cluster setup guide
+
+## Confirm cluster resources are ready
+
+    ```bash
+    kubectl get pods -n kafka
+    ```
+
+## Create and inspect topic partition
+
+- In a second terminal, exec into a broker pod's container
+
+    ```bash
+    kubectl exec -it dome-brokers-101 -n kafka -- bash
+    ```
+
+- Inspect the `kafka-log` directory of that broker
+
+    ```bash
+    ls /var/lib/kafka/data-0/kafka-log101/
+    ```
+
+    You should see the `cluster_metadata` partition as shown below:
+
+    <br>
+
+    ![image showing cluster-metatdata-log partition](screenshots/img1.png)
+    
+    <br>
+
+- Using the `kafka-topic` CLI, create topic `dome-subscribers` with 1 partition and inspect the log directory again as shown below:
+
+    ```bash
+    bin/kafka-topics.sh --create \
+    --topic dome-subscribers \
+    --partitions 1 \
+    --replication-factor 3 \
+    --bootstrap-server localhost:9092
+    ```
+    <br>
+
+    ```bash
+    ls -1 /var/lib/kafka/data-0/kafka-log101/
+    ```
+
+  ![image showing topic partition](screenshots/img2.png)
+    
+    <br>
+
+- As mentioned in the post, creating the topic creates a directory for eavh partition in the topic. Next, you will inspect the partition's directory
+
+    ```bash
+    cd /var/lib/kafka/data-0/kafka-log101/dome-subscribers-0/
+    ls
+    ```
+    <br>
+
+    ![image showing topic partition](screenshots/img3.png)
+
+    <br>
+
+
+## Describe topic, delete leader of a partition 
+- Firstly, you will describe the `dome-subscribers` topic and inspect the metadata log
+
+    ```bash
+    /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic dome-subscribers
+    ```
+
+    <br>
+
+    ![topic description](screenshots/img4.png)
+
+    <br>
+
+
+    ```bash
+    /opt/kafka/bin/kafka-dump-log.sh --cluster-metadata-decoder --files /var/lib/kafka/data-0/kafka-log101/__cluster_metadata-0/00000000000000000000.log | grep <your_topic_id>
+    ```
+
+    <br>
+
+    ![alt text](screenshots/img5.png)
+
+    <br>
+
+    - __`Leader`__: ID of the server that hosts the broker leading the partition
+    - __`Replicas`__: The list of servers defined to have a copy of the partition on their disk
+    - __`isr`__: The list servers that currently have the topic recorded on disk
+
+    <br>
+
+- In a third terminal, setup `quorum` observation: 
+
+    ```bash
+    kubectl exec -it dome-brokers-102 -n kafka -- bash
+    ```
+
+    ```bash
+    bin/kafka-metadata-quorum.sh --bootstrap-server localhost:9092 describe --replication
+    ```
+
+- In another terminal, delete the server hosting the __`partition leader`__
+
+    ```bash
+    kubectl delete pod dome-brokers-100 -n kafka
+    ```
+<!-- ######### What to observe here???????????????
+- Go to the `quorom` terminal and describe `replication` again:
+
+    ```bash
+    bin/kafka-metadata-quorum.sh --bootstrap-server localhost:9092 describe --replication
+    ``` -->
+
+- Go back to the terminal where you inspected the metatdata log and inspect again
+
+    ```bash
+    /opt/kafka/bin/kafka-dump-log.sh --cluster-metadata-decoder --files /var/lib/kafka/data-0/kafka-log101/__cluster_metadata-0/00000000000000000000.log | grep <your_topic_id>
+    ```
+
+    <br>
+
+    ![alt text](screenshots/img6.png)__
+    
+    <br>
+
+    Notice how the __`leader_id`__ changed from __`100`__ to __`101`__
+
+
+## Broker Registration with the controller leader
+
+- 
+
+
+
+
+
+## Delete topic
+- 
+    ```bash
+    bin/kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic dome-subscribers
+
+    ```
