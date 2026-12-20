@@ -144,7 +144,7 @@ Refer to [setup](../../../dome-labs/README.md) for dome-kafka cluster setup guid
 
     - _Notice how the highlights show the order of brokers' registration immediately after starting.
     After the registration of all brokers, susbsequent registrations are based on whether their respective servers restarted or not._
-    - _Notice how the __`host_endpoint`__ was persisted even after `broker_100` restarted.
+    - _Notice how the __`host_endpoint`__ was persisted even after `broker_100` restarted._
 
 
 ## Observe brokers' behaviours for more than 1 partition
