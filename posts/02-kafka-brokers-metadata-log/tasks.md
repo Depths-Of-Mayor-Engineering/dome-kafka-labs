@@ -5,12 +5,11 @@ Refer to [setup](../../../dome-labs/README.md) for dome-kafka cluster setup guid
 
 ## Confirm cluster resources are ready
 
-    ```bash
-    kubectl get pods -n kafka
-    ```
+```bash
+kubectl get pods -n kafka
+```
 
-## Create and inspect topic partition
-
+## Create Topic and Inspect Partition's Directory
 - In a second terminal, exec into a broker pod's container
 
     ```bash
@@ -23,7 +22,7 @@ Refer to [setup](../../../dome-labs/README.md) for dome-kafka cluster setup guid
     ls /var/lib/kafka/data-0/kafka-log101/
     ```
 
-    You should see the `cluster_metadata` partition as shown below:
+   _You should see the `cluster_metadata` partition as shown below:_
 
     <br>
 
@@ -50,7 +49,7 @@ Refer to [setup](../../../dome-labs/README.md) for dome-kafka cluster setup guid
     
     <br>
 
-- As mentioned in the post, creating the topic creates a directory for eavh partition in the topic. Next, you will inspect the partition's directory
+- As mentioned in the post, creating the topic creates a directory for each partition in the topic. Next, you will inspect the partition's directory
 
     ```bash
     cd /var/lib/kafka/data-0/kafka-log101/dome-subscribers-0/
@@ -63,7 +62,7 @@ Refer to [setup](../../../dome-labs/README.md) for dome-kafka cluster setup guid
     <br>
 
 
-## Describe topic, delete leader of a partition 
+## Describe Topic and Delete the Leader of the Partition 
 - Firstly, you will describe the `dome-subscribers` topic and inspect the metadata log
 
     ```bash
@@ -87,9 +86,9 @@ Refer to [setup](../../../dome-labs/README.md) for dome-kafka cluster setup guid
 
     <br>
 
-    - __`Leader`__: ID of the server that hosts the broker leading the partition
-    - __`Replicas`__: The list of servers defined to have a copy of the partition on their disk
-    - __`isr`__: The list servers that currently have the topic recorded on disk
+    - __`Leader`__: ID of the server that hosts the broker leading the partition.
+    - __`Replicas`__: The list of servers defined to have a copy of the partition on their disk.
+    - __`isr`__: The list of servers that currently have the topic recorded on disk
 
     <br>
 
