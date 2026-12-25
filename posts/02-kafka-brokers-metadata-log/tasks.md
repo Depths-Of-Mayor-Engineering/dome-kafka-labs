@@ -116,17 +116,19 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
     ```bash
     bin/kafka-metadata-quorum.sh --bootstrap-server localhost:9092 describe --replication
     ```
-You will see something like this
 
-```bash
-        NodeId	DirectoryId           	LogEndOffset	Lag	LastFetchTimestamp	LastCaughtUpTimestamp	Status
-        1     	AAAAAAAAAAAAAAAAAAAAAA	7816        	0  	1798226377136     	1798226377136        	Leader
-        0     	AAAAAAAAAAAAAAAAAAAAAA	7816        	0  	1798226377061     	1798226377061        	Follower
-        2     	AAAAAAAAAAAAAAAAAAAAAA	7816        	0  	1798226377061     	1798226377061        	Follower
-        101   	9jFkAsbdeG0Ghi419rG_9Q	7816        	0  	1798226377060     	1798226377060        	Observer
-        102   	HZ6O9BQm8oQDvcx46XSGtQ	7816        	0  	1798226377061     	1798226377061        	Observer
-        100   	_HxcG1n7nsnlBGyInLVldg	7816        	0  	1798226377061     	1798226377061        	Observer
-```
+    _You will see something like this:_
+
+
+    ```bash
+            NodeId	DirectoryId           	LogEndOffset	Lag	LastFetchTimestamp	LastCaughtUpTimestamp	Status
+            1     	AAAAAAAAAAAAAAAAAAAAAA	7816        	0  	1798226377136     	1798226377136        	Leader
+            0     	AAAAAAAAAAAAAAAAAAAAAA	7816        	0  	1798226377061     	1798226377061        	Follower
+            2     	AAAAAAAAAAAAAAAAAAAAAA	7816        	0  	1798226377061     	1798226377061        	Follower
+            101   	9jFkAsbdeG0Ghi419rG_9Q	7816        	0  	1798226377060     	1798226377060        	Observer
+            102   	HZ6O9BQm8oQDvcx46XSGtQ	7816        	0  	1798226377061     	1798226377061        	Observer
+            100   	_HxcG1n7nsnlBGyInLVldg	7816        	0  	1798226377061     	1798226377061        	Observer
+    ```
 
 - In another terminal, delete the server hosting the __`partition leader`__
 
