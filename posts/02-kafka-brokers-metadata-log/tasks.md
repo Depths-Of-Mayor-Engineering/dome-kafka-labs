@@ -101,13 +101,13 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 
     <br>
 
-    - __`Leader`__: ID of the server that hosts the broker leading the partition.
-    - __`Replicas`__: The list of servers defined to have a copy of the partition on their disk.
+    - __`Leader`__: ID of the broker leading the partition.
+    - __`Replicas`__: The list of brokers defined to have a copy of the partition on their disk.
     - __`isr`__: The list of servers that currently have the topic recorded on disk
 
     <br>
 
-- In a third terminal, setup `quorum` observation: 
+- In a third terminal, check the `quorum` status: 
 
     ```bash
     kubectl exec -it dome-brokers-102 -n kafka -- bash
@@ -116,6 +116,17 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
     ```bash
     bin/kafka-metadata-quorum.sh --bootstrap-server localhost:9092 describe --replication
     ```
+You will see something like this
+
+```bash
+        NodeId	DirectoryId           	LogEndOffset	Lag	LastFetchTimestamp	LastCaughtUpTimestamp	Status
+        1     	AAAAAAAAAAAAAAAAAAAAAA	7816        	0  	1798226377136     	1798226377136        	Leader
+        0     	AAAAAAAAAAAAAAAAAAAAAA	7816        	0  	1798226377061     	1798226377061        	Follower
+        2     	AAAAAAAAAAAAAAAAAAAAAA	7816        	0  	1798226377061     	1798226377061        	Follower
+        101   	9jFkAsbdeG0Ghi419rG_9Q	7816        	0  	1798226377060     	1798226377060        	Observer
+        102   	HZ6O9BQm8oQDvcx46XSGtQ	7816        	0  	1798226377061     	1798226377061        	Observer
+        100   	_HxcG1n7nsnlBGyInLVldg	7816        	0  	1798226377061     	1798226377061        	Observer
+```
 
 - In another terminal, delete the server hosting the __`partition leader`__
 
