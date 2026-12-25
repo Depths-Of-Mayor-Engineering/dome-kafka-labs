@@ -8,6 +8,21 @@ Refer to [setup](https://github.com/Depths-Of-Mayor-Engineering/dome-kafka-labs/
 ```bash
 kubectl get pods -n kafka
 ```
+Ensure all the pods are in running and ready state like below
+
+```bash
+kubectl get pods -n kafka
+
+NAME                                        READY   STATUS    RESTARTS   AGE
+dome-brokers-100                            1/1     Running   0          3m17s
+dome-brokers-101                            1/1     Running   0          3m17s
+dome-brokers-102                            1/1     Running   0          3m17s
+dome-controllers-0                          1/1     Running   0          3m17s
+dome-controllers-1                          1/1     Running   0          3m17s
+dome-controllers-2                          1/1     Running   0          3m17s
+dome-entity-operator-76bb648858-sbhxj       1/1     Running   0          2m22s
+strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
+```
 
 ## Create Topic and Inspect Partition's Directory
 - In a second terminal, exec into a broker pod's container
