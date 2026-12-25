@@ -1,7 +1,7 @@
 #
 
 ## Quickstart:
-Refer to [setup](../../../dome-labs/README.md) for dome-kafka cluster setup guide
+Refer to [setup](https://github.com/Depths-Of-Mayor-Engineering/dome-kafka-labs/blob/main/README.md) for dome-kafka cluster setup guide
 
 ## Confirm cluster resources are ready
 
