@@ -133,20 +133,18 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 - In another terminal, delete the server hosting the __`partition leader`__
 
     ```bash
-    kubectl delete pod dome-brokers-100 -n kafka
+    kubectl delete pod <pod-name> -n kafka
     ```
-<!-- ######### What to observe here???????????????
-- Go to the `quorom` terminal and describe `replication` again:
 
-    ```bash
-    bin/kafka-metadata-quorum.sh --bootstrap-server localhost:9092 describe --replication
-    ``` -->
+    _Replace `pod-name` with the name of the broker, for example: `dome-brokers-100`_
 
 - Go back to the terminal where you inspected the metatdata log and inspect again
 
     ```bash
-    /opt/kafka/bin/kafka-dump-log.sh --cluster-metadata-decoder --files /var/lib/kafka/data-0/kafka-log101/__cluster_metadata-0/00000000000000000000.log | grep <your_topic_id>
+    /opt/kafka/bin/kafka-dump-log.sh --cluster-metadata-decoder --files /var/lib/kafka/data-0/<your-broker-log-id>/__cluster_metadata-0/00000000000000000000.log | grep <your_topic_id>
     ```
+
+    _Replace `data-0/<your-broker-log-id>` with your broker ID like: `data-0/kafka-log101/__cluster_metadata-0/00000000000000000000.log`_
 
     <br>
 
