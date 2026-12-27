@@ -133,11 +133,17 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
             100   	_HxcG1n7nsnlBGyInLVldg	7816        	0  	1798226377061     	1798226377061        	Observer
     ```
 
-- In a fourth terminal (__`terminal 4`__), delete the server hosting the __`partition leader`__ (_replace `pod-name` with the name of the broker, for example: `dome-brokers-100`_)
+- In a fourth terminal (__`terminal 4`__), delete the server hosting the __`partition leader`__ (_replace `pod-name` with the name of the broker, for example: `dome-brokers-100` as highlighted from the outputs in `terminal 1`_)
 
     ```bash
     kubectl delete pod <pod-name> -n kafka
     ```
+
+    <br>
+
+    ![alt text](image.png)
+
+    <br>
 
 - Open a fifth terminal (__`terminal 5`__) inspect the metadata log again
 
@@ -153,7 +159,7 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 
     <br>
 
-    ![alt text](screenshots/img6.png)__
+    ![alt text](screenshots/img6.png)
     
     <br>
 
@@ -162,7 +168,7 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 
 ## Broker Registration with the controller leader
 
-- In the same inspection terminal, run:
+- In the same __`terminal 5`__, run:
 
     ```bash
     /opt/kafka/bin/kafka-dump-log.sh --cluster-metadata-decoder --files /var/lib/kafka/data-0/kafka-log101/__cluster_metadata-0/00000000000000000000.log | grep "REGISTER_BROKER_RECORD"
