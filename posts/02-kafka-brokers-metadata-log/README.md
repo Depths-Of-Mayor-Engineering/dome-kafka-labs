@@ -133,7 +133,7 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
             100   	_HxcG1n7nsnlBGyInLVldg	7816        	0  	1798226377061     	1798226377061        	Observer
     ```
 
-- In a fourth terminal (__`terminal 4`__), delete the server hosting the __`partition leader`__ (_replace `pod-name` with the name of the broker, for example: `dome-brokers-100` as highlighted from the outputs in `terminal 1`_)
+- In a fourth terminal (__`terminal 4`__), delete the broker hosting the __`partition leader`__ (_replace `pod-name` with the name of the broker, for example: `dome-brokers-100` as highlighted from the outputs in `terminal 1`_)
 
     ```bash
     kubectl delete pod <pod-name> -n kafka
