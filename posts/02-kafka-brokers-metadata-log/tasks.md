@@ -5,6 +5,8 @@ Refer to [setup](https://github.com/Depths-Of-Mayor-Engineering/dome-kafka-labs/
 
 ## Confirm cluster resources are ready
 
+In the same terminal, (we will call this __`terminal 1`__) run this to confirm cluster resources are ready:
+
 ```bash
 kubectl get pods -n kafka
 ```
@@ -25,7 +27,7 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 ```
 
 ## Create Topic and Inspect Partition's Directory
-- In a second terminal, exec into a broker pod's container
+- In a second terminal ( __`terminal 2`__), exec into a broker pod's container
 
     ```bash
     kubectl exec -it dome-brokers-101 -n kafka -- bash
@@ -90,6 +92,7 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 
     <br>
 
+- Then inspect the metadata log
 
     ```bash
     /opt/kafka/bin/kafka-dump-log.sh --cluster-metadata-decoder --files /var/lib/kafka/data-0/kafka-log101/__cluster_metadata-0/00000000000000000000.log | grep <your_topic_id>
@@ -107,7 +110,7 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 
     <br>
 
-- In a third terminal, check the `quorum` status: 
+- Open a third terminal (__`terminal 3`__), check the `quorum` status by running this: 
 
     ```bash
     kubectl exec -it dome-brokers-102 -n kafka -- bash
@@ -130,21 +133,23 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
             100   	_HxcG1n7nsnlBGyInLVldg	7816        	0  	1798226377061     	1798226377061        	Observer
     ```
 
-- In another terminal, delete the server hosting the __`partition leader`__
+- In a fourth terminal (__`terminal 4`__), delete the server hosting the __`partition leader`__ (_replace `pod-name` with the name of the broker, for example: `dome-brokers-100`_)
 
     ```bash
     kubectl delete pod <pod-name> -n kafka
     ```
 
-    _Replace `pod-name` with the name of the broker, for example: `dome-brokers-100`_
+- Open a fifth terminal (__`terminal 5`__) inspect the metadata log again
 
-- Go back to the terminal where you inspected the metatdata log and inspect again
+    ```bash
+    kubectl exec -it dome-brokers-101 -n kafka -- bash
+    ```
+
+    _Before running the command below, replace `data-0/<your-broker-log-id>` with your broker ID like: `data-0/kafka-log101/__cluster_metadata-0/00000000000000000000.log`_
 
     ```bash
     /opt/kafka/bin/kafka-dump-log.sh --cluster-metadata-decoder --files /var/lib/kafka/data-0/<your-broker-log-id>/__cluster_metadata-0/00000000000000000000.log | grep <your_topic_id>
     ```
-
-    _Replace `data-0/<your-broker-log-id>` with your broker ID like: `data-0/kafka-log101/__cluster_metadata-0/00000000000000000000.log`_
 
     <br>
 
@@ -169,7 +174,7 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 
     - _Notice how the highlights show the order of brokers' registration immediately after starting.
     After the registration of all brokers, susbsequent registrations are based on whether their respective servers restarted or not._
-    - _Notice how the __`host_endpoint`__ was persisted even after `broker_100` restarted._
+    <!-- - _Notice how the __`host_endpoint`__ was persisted even after `broker_100` restarted._ -->
 
 
 ## Observe brokers' behaviours for more than 1 partition
