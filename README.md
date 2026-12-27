@@ -70,6 +70,7 @@ Before working on any lab, you need to confirm the availability of these tools a
 | # | Post | Lab |
 |---|------|-----|
 | 01 | Who runs a Kafka cluster? The KRaft controller quorum | [posts/01-kafka-controller-quorum](posts/01-kafka-controller-quorum/) |
+| 02 | What's Inside a Kafka Cluster? Brokers, Heartbeats and the Metadata Log | [posts/02-kafka-brokers-metadata-log](posts/02-kafka-brokers-metadata-log/) |
 
 
 
