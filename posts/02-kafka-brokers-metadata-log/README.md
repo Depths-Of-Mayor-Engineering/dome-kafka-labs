@@ -210,3 +210,14 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
    - Partition 0 with leader ID 100
    - Partition 1 with leader ID 101
    - Partition 2 with leader ID 102
+
+---
+## Clean up
+
+__This lab creates no resources.__
+
+- To delete the whole cluster, go back to the repo root from __`terminal 1`__ and run:
+
+```bash
+make down
+```
