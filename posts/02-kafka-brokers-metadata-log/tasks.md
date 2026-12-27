@@ -45,7 +45,7 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
     
     <br>
 
-- Using the `kafka-topic` CLI, create topic `dome-subscribers` with 1 partition and inspect the log directory again as shown below:
+- Using the `kafka-topic` utility tool, create topic `dome-subscribers` with 1 partition and inspect the log directory again as shown below:
 
     ```bash
     bin/kafka-topics.sh --create \
