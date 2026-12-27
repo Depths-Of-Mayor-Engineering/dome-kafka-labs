@@ -186,3 +186,4 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 
     ![alt text](screenshots/img8.png)
 
+   _Notice the leader of one partition being a follower of another partition as listed in `Replicas`._
