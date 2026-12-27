@@ -141,7 +141,7 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 
     <br>
 
-    ![alt text](image.png)
+    ![alt text](screenshots/img9.png)
 
     <br>
 
