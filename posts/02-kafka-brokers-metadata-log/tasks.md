@@ -64,7 +64,7 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
     
     <br>
 
-- As mentioned in the post, creating the topic creates a directory for each partition in the topic. Next, you will inspect the partition's directory
+- As mentioned in the post, creating the topic creates a directory for each partition for the topic. Next, you will inspect the partition's directory
 
     ```bash
     cd /var/lib/kafka/data-0/kafka-log101/dome-subscribers-0/
