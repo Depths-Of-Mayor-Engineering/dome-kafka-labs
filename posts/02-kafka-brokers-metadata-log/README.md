@@ -197,4 +197,16 @@ strimzi-cluster-operator-854bb5fcbf-wjl2l   1/1     Running   0          3m48s
 
     ![alt text](screenshots/img8.png)
 
+    <br>
+
+- Describe the topic:
+
+    ```bash
+    /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic dome-subscribers-three-partitions
+    ```
+
+
    _Notice the leader of one partition being a follower of another partition as listed in `Replicas`._
+   - Partition 0 with leader ID 100
+   - Partition 1 with leader ID 101
+   - Partition 2 with leader ID 102
